@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Interno 2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%23b5532b%22/%3E%3Cpath%20d%3D%22M12%204.5l6.5%203.5v7.5L12%2019l-6.5-3.5V8z%20M5.5%208L12%2011.6%2018.5%208%20M12%2011.6V19%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<title>Appartamento Interno 2</title>
+<style>
+  :root {
+    --bg: #e4e7ea; --bg-hi: #f7f8f9; --card: rgba(255, 255, 255, .86); --ink: #1b2026; --muted: #5d6671;
+    --line: rgba(20, 28, 38, .12); --accent: #b5532b; --shadow: 0 12px 32px rgba(20, 28, 38, .14), 0 1px 2px rgba(20, 28, 38, .08);
+    --st: env(safe-area-inset-top, 0px); --sr: env(safe-area-inset-right, 0px);
+    --sb: env(safe-area-inset-bottom, 0px); --sl: env(safe-area-inset-left, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111418; --bg-hi: #222830; --card: rgba(30, 35, 42, .86); --ink: #e9ecef; --muted: #9aa4af;
+      --line: rgba(255, 255, 255, .13); --accent: #e58a5f; --shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 1px 2px rgba(0, 0, 0, .4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+  body {
+    position: fixed; inset: 0; background: radial-gradient(120% 85% at 50% 18%, var(--bg-hi), var(--bg)); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none;
+  }
+  button { font: inherit; color: inherit; touch-action: none; }
+
+  /* scelta della modalità */
+  #choose {
+    position: fixed; inset: 0; display: flex; overflow: auto;
+    padding: calc(20px + var(--st)) calc(20px + var(--sr)) calc(20px + var(--sb)) calc(20px + var(--sl));
+  }
+  body.in-mode #choose { display: none; }
+  .inner { margin: auto; width: min(760px, 100%); display: grid; gap: 22px; justify-items: center; text-align: center; }
+  .intro h1 { margin: 0; font-size: clamp(26px, 5.4vw, 36px); line-height: 1.1; font-weight: 720; letter-spacing: -.02em; }
+  .intro p { margin: 6px 0 0; color: var(--muted); }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+  @media (max-width: 600px) { .modes { grid-template-columns: 1fr; } }
+  .mode {
+    display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; padding: 18px 18px 18px 16px; text-align: left;
+    border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); cursor: pointer;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: border-color .15s, transform .15s;
+  }
+  .mode:hover { border-color: var(--accent); }
+  .mode:active { transform: scale(.985); }
+  .mode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .mode svg { width: 52px; height: 52px; color: var(--accent); }
+  .mode b { display: block; font-size: 18px; font-weight: 680; letter-spacing: -.01em; }
+  .mode .txt > span { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .foot { margin: 0; color: var(--muted); font-size: 13px; }
+  html.touch .desk, html:not(.touch) .touch { display: none !important; }
+  @media (max-height: 460px) {
+    .inner { gap: 14px; }
+    .mode { padding: 12px 14px; }
+    .mode svg { width: 40px; height: 40px; }
+    .mode { grid-template-columns: 40px 1fr; }
+  }
+
+  /* le due modalità, a tutto schermo; quella non in vista resta caricata ma ferma */
+  #stage iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+  #stage iframe.off { visibility: hidden; pointer-events: none; }
+
+  /* il pulsante per passare all'altra modalità */
+  #switch {
+    position: fixed; z-index: 10; top: calc(12px + var(--st)); right: calc(12px + var(--sr)); display: none; align-items: center;
+    gap: 8px; height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2);
+    background: rgba(20, 24, 29, .74); color: #f3f5f7; font-size: 14px; font-weight: 640; white-space: nowrap; cursor: pointer;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
+  }
+  body.in-mode #switch { display: flex; }
+  #switch:hover { background: rgba(20, 24, 29, .88); }
+  #switch:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
+  #switch svg { width: 22px; height: 22px; flex: none; }
+  #switch[data-to="planimetria-3d"] .i-walk, #switch[data-to="prima-persona"] .i-plan { display: none; }
+
+  #loading {
+    position: fixed; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; padding: 10px 18px;
+    border-radius: 999px; background: rgba(20, 24, 29, .74); color: #f3f5f7; font-size: 14px; pointer-events: none;
+  }
+  body.waiting #loading { display: block; }
+  #probe {
+    position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  }
+  .nojs { position: fixed; inset: auto 0 0; margin: 0; padding: 16px; text-align: center; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="choose">
+  <div class="inner">
+    <header class="intro">
+      <h1>Appartamento Interno 2</h1>
+      <p>Scala A · Piano secondo · v1.4</p>
+    </header>
+    <div class="modes">
+      <button class="mode" type="button" data-mode="planimetria-3d">
+        <svg class="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8.5 4.6v8.8L12 21l-8.5-4.6V7.6z"/><path d="M3.5 7.6L12 12.2l8.5-4.6M12 12.2V21"/></svg>
+        <span class="txt"><b>Planimetria 3D</b><span>Tutta la casa in sezione: ruotala, avvicinati, abbassa il taglio delle pareti, scegli una stanza.</span></span>
+      </button>
+      <button class="mode" type="button" data-mode="prima-persona">
+        <svg class="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.8 12s3.7-6.8 10.2-6.8S22.2 12 22.2 12s-3.7 6.8-10.2 6.8S1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span class="txt"><b>Prima persona</b><span class="desk">Cammina dentro la casa con mouse e tastiera, come in un videogioco.</span><span class="touch">Cammina con la levetta e guardati intorno trascinando il dito.</span></span>
+      </button>
+    </div>
+    <p class="foot">Dall'una all'altra si passa in ogni momento con il pulsante in alto a destra.</p>
+  </div>
+</main>
+<div id="stage"></div>
+<button id="switch" type="button"><svg class="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8.5 4.6v8.8L12 21l-8.5-4.6V7.6z"/><path d="M3.5 7.6L12 12.2l8.5-4.6M12 12.2V21"/></svg><svg class="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.8 12s3.7-6.8 10.2-6.8S22.2 12 22.2 12s-3.7 6.8-10.2 6.8S1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></svg><span></span></button>
+<div id="loading" role="status">Caricamento…</div>
+<div id="probe" aria-hidden="true"></div>
+<noscript><p class="nojs">Per vedere la casa servono JavaScript e un browser recente.</p></noscript>
+<script>
+  // Le due modalità sono due pagine a sé (planimetria-3d.html e prima-persona.html) che questa mostra a tutto schermo,
+  // una alla volta. La seconda si carica la prima volta che serve e poi resta caricata, ferma, finché non torna in vista.
+  // Si parlano con dei messaggi (funziona anche aprendo i file dal disco, dove ogni file fa storia a sé).
+  var MODES = {
+    'planimetria-3d': { file: 'planimetria-3d.html', label: 'Planimetria 3D' },
+    'prima-persona': { file: 'prima-persona.html', label: 'Prima persona' },
+  };
+  var params = new URLSearchParams(location.search);
+  var touch = params.has('touch') || matchMedia('(pointer: coarse)').matches;
+  document.documentElement.classList.toggle('touch', touch);
+  var pass = ['touch', 'debug'].filter(function (k) { return params.has(k); }).join('&');
+  var stage = document.getElementById('stage'), sw = document.getElementById('switch'), probe = document.getElementById('probe');
+  var frames = {}, ready = {}, current = null;
+
+  function insets() {
+    var cs = getComputedStyle(probe);
+    return { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
+  }
+  function post(mode, msg) {
+    var f = frames[mode];
+    if (f && ready[mode] && f.contentWindow) f.contentWindow.postMessage(Object.assign({ casa: 1 }, msg), '*');
+  }
+  // dice a una modalità i margini da lasciare liberi e se è in vista
+  function sync(mode) {
+    post(mode, Object.assign({ type: 'insets' }, insets()));
+    post(mode, { type: mode === current ? 'show' : 'hide' });
+  }
+  function focusFrame(mode) {
+    var f = frames[mode];
+    f.focus();
+    try { f.contentWindow.focus(); } catch (e) { /* niente */ }
+  }
+  function frameFor(mode) {
+    if (!frames[mode]) {
+      var f = document.createElement('iframe');
+      f.src = MODES[mode].file + (pass ? '?' + pass : '');
+      f.title = MODES[mode].label;
+      f.className = 'off';
+      stage.appendChild(f);
+      frames[mode] = f;
+      // se la modalità non risponde (niente rete, niente WebGL) si toglie l'avviso: resta il suo messaggio d'errore
+      setTimeout(function () { if (!ready[mode] && current === mode) document.body.classList.remove('waiting'); }, 15000);
+    }
+    return frames[mode];
+  }
+  function show(mode) {
+    if (!MODES[mode]) return;
+    current = mode;
+    document.body.classList.add('in-mode');
+    frameFor(mode);
+    Object.keys(frames).forEach(function (m) {
+      frames[m].classList.toggle('off', m !== mode);
+      if (ready[m]) sync(m);
+    });
+    document.body.classList.toggle('waiting', !ready[mode]);
+    var other = mode === 'prima-persona' ? 'planimetria-3d' : 'prima-persona';
+    sw.dataset.to = other;
+    sw.querySelector('span').textContent = MODES[other].label;
+    sw.setAttribute('aria-label', 'Passa a: ' + MODES[other].label);
+    document.title = MODES[mode].label + ' · Appartamento Interno 2';
+    try { history.replaceState(null, '', '#' + mode); } catch (e) { location.hash = mode; }
+    if (ready[mode]) focusFrame(mode);
+  }
+  addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.casa !== 1 || d.type !== 'ready') return;
+    var mode = Object.keys(frames).filter(function (m) { return frames[m].contentWindow === e.source; })[0];
+    if (!mode) return;
+    ready[mode] = true;
+    sync(mode);
+    if (mode === current) { document.body.classList.remove('waiting'); focusFrame(mode); }
+  });
+  sw.addEventListener('click', function () { show(sw.dataset.to); });
+  document.querySelectorAll('.mode').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.mode); }); });
+  function resync() { Object.keys(frames).forEach(function (m) { post(m, Object.assign({ type: 'insets' }, insets())); }); }
+  addEventListener('resize', resync);
+  addEventListener('orientationchange', function () { setTimeout(resync, 300); });
+  addEventListener('hashchange', function () { var m = location.hash.slice(1); if (MODES[m] && m !== current) show(m); });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });     // Safari: il pizzico non ingrandisce la pagina
+  window.__site = { frames: frames, ready: ready, show: show, current: function () { return current; }, insets: insets };
+  if (MODES[location.hash.slice(1)]) show(location.hash.slice(1));
+</script>
+</body>
+</html>

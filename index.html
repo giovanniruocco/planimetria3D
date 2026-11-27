@@ -15,14 +15,14 @@
 <style>
   :root {
     --bg: #e4e7ea; --bg-hi: #f7f8f9; --card: rgba(255, 255, 255, .86); --ink: #1b2026; --muted: #5d6671;
-    --line: rgba(20, 28, 38, .12); --accent: #b5532b; --shadow: 0 12px 32px rgba(20, 28, 38, .14), 0 1px 2px rgba(20, 28, 38, .08);
+    --line: rgba(20, 28, 38, .12); --accent: #b5532b; --on-accent: #fff; --shadow: 0 12px 32px rgba(20, 28, 38, .14), 0 1px 2px rgba(20, 28, 38, .08);
     --st: env(safe-area-inset-top, 0px); --sr: env(safe-area-inset-right, 0px);
     --sb: env(safe-area-inset-bottom, 0px); --sl: env(safe-area-inset-left, 0px);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #111418; --bg-hi: #222830; --card: rgba(30, 35, 42, .86); --ink: #e9ecef; --muted: #9aa4af;
-      --line: rgba(255, 255, 255, .13); --accent: #e58a5f; --shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 1px 2px rgba(0, 0, 0, .4);
+      --line: rgba(255, 255, 255, .13); --accent: #e58a5f; --on-accent: #1b2026; --shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 1px 2px rgba(0, 0, 0, .4);
     }
   }
   * { box-sizing: border-box; }
@@ -57,6 +57,26 @@
   .mode b { display: block; font-size: 18px; font-weight: 680; letter-spacing: -.01em; }
   .mode .txt > span { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.4; }
   .foot { margin: 0; color: var(--muted); font-size: 13px; }
+  /* versione del progetto: nella scelta e, nelle modalità, sotto il pulsante in alto a destra */
+  .ver {
+    display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .ver-l { padding: 0 8px 0 12px; color: var(--muted); font-size: 14px; }
+  .ver button {
+    min-width: 62px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent;
+    font-size: 15px; font-weight: 650; cursor: pointer; transition: background .15s, color .15s;
+  }
+  .ver button:hover { color: var(--accent); }
+  .ver button.on { background: var(--accent); color: var(--on-accent); cursor: default; }
+  .ver button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #bar .ver {
+    padding: 3px; border-color: rgba(255, 255, 255, .2); background: rgba(20, 24, 29, .74); box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  #bar .ver button { min-width: 52px; height: 32px; padding: 0 10px; color: #f3f5f7; font-size: 13px; }
+  #bar .ver button:hover { color: #f6b08f; }
+  #bar .ver button.on { background: #e58a5f; color: #1b2026; }
   html.touch .desk, html:not(.touch) .touch { display: none !important; }
   @media (max-height: 460px) {
     .inner { gap: 14px; }
@@ -69,14 +89,18 @@
   #stage iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
   #stage iframe.off { visibility: hidden; pointer-events: none; }
 
-  /* il pulsante per passare all'altra modalità */
+  /* in alto a destra, nelle modalità: il pulsante per passare all'altra modalità e, sotto, la versione del progetto */
+  #bar {
+    position: fixed; z-index: 10; top: calc(12px + var(--st)); right: calc(12px + var(--sr)); display: none;
+    flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+  body.in-mode #bar { display: flex; }
   #switch {
-    position: fixed; z-index: 10; top: calc(12px + var(--st)); right: calc(12px + var(--sr)); display: none; align-items: center;
+    display: flex; align-items: center;
     gap: 8px; height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2);
     background: rgba(20, 24, 29, .74); color: #f3f5f7; font-size: 14px; font-weight: 640; white-space: nowrap; cursor: pointer;
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
   }
-  body.in-mode #switch { display: flex; }
   #switch:hover { background: rgba(20, 24, 29, .88); }
   #switch:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
   #switch svg { width: 22px; height: 22px; flex: none; }
@@ -100,8 +124,9 @@
   <div class="inner">
     <header class="intro">
       <h1>Appartamento Interno 2</h1>
-      <p>Scala A · Piano secondo · v1.4</p>
+      <p>Scala A · Piano secondo</p>
     </header>
+    <div class="ver" role="radiogroup" aria-label="Versione del progetto"><span class="ver-l">Versione</span><button type="button" role="radio" data-v="v1.2" aria-checked="false">1.2</button><button type="button" role="radio" data-v="v1.4" aria-checked="true" class="on">1.4</button></div>
     <div class="modes">
       <button class="mode" type="button" data-mode="planimetria-3d">
         <svg class="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8.5 4.6v8.8L12 21l-8.5-4.6V7.6z"/><path d="M3.5 7.6L12 12.2l8.5-4.6M12 12.2V21"/></svg>
@@ -112,22 +137,28 @@
         <span class="txt"><b>Prima persona</b><span class="desk">Cammina dentro la casa con mouse e tastiera, come in un videogioco.</span><span class="touch">Cammina con la levetta e guardati intorno trascinando il dito.</span></span>
       </button>
     </div>
-    <p class="foot">Dall'una all'altra si passa in ogni momento con il pulsante in alto a destra.</p>
+    <p class="foot">Dall'una all'altra si passa in ogni momento con il pulsante in alto a destra; lì sotto si cambia anche la versione.</p>
   </div>
 </main>
 <div id="stage"></div>
-<button id="switch" type="button"><svg class="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8.5 4.6v8.8L12 21l-8.5-4.6V7.6z"/><path d="M3.5 7.6L12 12.2l8.5-4.6M12 12.2V21"/></svg><svg class="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.8 12s3.7-6.8 10.2-6.8S22.2 12 22.2 12s-3.7 6.8-10.2 6.8S1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></svg><span></span></button>
+<div id="bar">
+  <button id="switch" type="button"><svg class="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8.5 4.6v8.8L12 21l-8.5-4.6V7.6z"/><path d="M3.5 7.6L12 12.2l8.5-4.6M12 12.2V21"/></svg><svg class="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.8 12s3.7-6.8 10.2-6.8S22.2 12 22.2 12s-3.7 6.8-10.2 6.8S1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></svg><span></span></button>
+  <div class="ver" role="radiogroup" aria-label="Versione del progetto"><button type="button" role="radio" data-v="v1.2" aria-checked="false">v1.2</button><button type="button" role="radio" data-v="v1.4" aria-checked="true" class="on">v1.4</button></div>
+</div>
 <div id="loading" role="status">Caricamento…</div>
 <div id="probe" aria-hidden="true"></div>
 <noscript><p class="nojs">Per vedere la casa servono JavaScript e un browser recente.</p></noscript>
 <script>
-  // Le due modalità sono due pagine a sé (planimetria-3d.html e prima-persona.html) che questa mostra a tutto schermo,
-  // una alla volta. La seconda si carica la prima volta che serve e poi resta caricata, ferma, finché non torna in vista.
+  // Le due modalità sono due pagine a sé (planimetria-3d.html e prima-persona.html, con la versione nel nome se non è
+  // quella di base) che questa mostra a tutto schermo, una alla volta. La seconda si carica la prima volta che serve e
+  // poi resta caricata, ferma, finché non torna in vista. Cambiando versione si chiudono quelle della versione di prima.
   // Si parlano con dei messaggi (funziona anche aprendo i file dal disco, dove ogni file fa storia a sé).
   var MODES = {
-    'planimetria-3d': { file: 'planimetria-3d.html', label: 'Planimetria 3D' },
-    'prima-persona': { file: 'prima-persona.html', label: 'Prima persona' },
+    'planimetria-3d': { label: 'Planimetria 3D' },
+    'prima-persona': { label: 'Prima persona' },
   };
+  var VERSIONS = [{"id": "v1.4", "suffix": ""}, {"id": "v1.2", "suffix": "-v1.2"}];      // versioni del progetto: la prima è quella di base, con i nomi dei file di sempre
+  var version = VERSIONS[0];
   var params = new URLSearchParams(location.search);
   var touch = params.has('touch') || matchMedia('(pointer: coarse)').matches;
   document.documentElement.classList.toggle('touch', touch);
@@ -135,6 +166,17 @@
   var stage = document.getElementById('stage'), sw = document.getElementById('switch'), probe = document.getElementById('probe');
   var frames = {}, ready = {}, current = null;
 
+  function byId(id) { return VERSIONS.filter(function (v) { return v.id === id; })[0]; }
+  // l'indirizzo: #modalità per la versione di base, #versione/modalità per le altre (#versione da sola nella scelta)
+  function hashOf(mode) { return (version === VERSIONS[0] ? '' : version.id + (mode ? '/' : '')) + (mode || ''); }
+  function setHash(h) {
+    try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { location.hash = h; }
+  }
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1)), k = h.indexOf('/');
+    if (byId(h)) return { v: h, m: null };
+    return k > 0 ? { v: h.slice(0, k), m: h.slice(k + 1) } : { v: VERSIONS[0].id, m: h };
+  }
   function insets() {
     var cs = getComputedStyle(probe);
     return { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
@@ -156,13 +198,13 @@
   function frameFor(mode) {
     if (!frames[mode]) {
       var f = document.createElement('iframe');
-      f.src = MODES[mode].file + (pass ? '?' + pass : '');
-      f.title = MODES[mode].label;
+      f.src = mode + version.suffix + '.html' + (pass ? '?' + pass : '');
+      f.title = MODES[mode].label + ' ' + version.id;
       f.className = 'off';
       stage.appendChild(f);
       frames[mode] = f;
       // se la modalità non risponde (niente rete, niente WebGL) si toglie l'avviso: resta il suo messaggio d'errore
-      setTimeout(function () { if (!ready[mode] && current === mode) document.body.classList.remove('waiting'); }, 15000);
+      setTimeout(function () { if (frames[mode] === f && !ready[mode] && current === mode) document.body.classList.remove('waiting'); }, 15000);
     }
     return frames[mode];
   }
@@ -180,9 +222,29 @@
     sw.dataset.to = other;
     sw.querySelector('span').textContent = MODES[other].label;
     sw.setAttribute('aria-label', 'Passa a: ' + MODES[other].label);
-    document.title = MODES[mode].label + ' · Appartamento Interno 2';
-    try { history.replaceState(null, '', '#' + mode); } catch (e) { location.hash = mode; }
+    document.title = MODES[mode].label + ' · ' + version.id + ' · Appartamento Interno 2';
+    setHash(hashOf(mode));
     if (ready[mode]) focusFrame(mode);
+  }
+  function paintVersion() {
+    document.querySelectorAll('[data-v]').forEach(function (b) {
+      var on = b.dataset.v === version.id;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+  // cambia versione: via le pagine di quella di prima (tenerne aperte quattro sarebbe troppo per un telefono) e, se si
+  // stava guardando la casa, la stessa modalità nella versione nuova
+  function setVersion(id, mode) {
+    var v = byId(id);
+    if (!v) return;
+    if (v !== version) {
+      version = v;
+      Object.keys(frames).forEach(function (m) { frames[m].remove(); delete frames[m]; delete ready[m]; });
+      paintVersion();
+    }
+    mode = mode || current;
+    if (mode) show(mode); else setHash(hashOf(null));
   }
   addEventListener('message', function (e) {
     var d = e.data;
@@ -195,13 +257,23 @@
   });
   sw.addEventListener('click', function () { show(sw.dataset.to); });
   document.querySelectorAll('.mode').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.mode); }); });
+  document.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { setVersion(b.dataset.v); }); });
   function resync() { Object.keys(frames).forEach(function (m) { post(m, Object.assign({ type: 'insets' }, insets())); }); }
   addEventListener('resize', resync);
   addEventListener('orientationchange', function () { setTimeout(resync, 300); });
-  addEventListener('hashchange', function () { var m = location.hash.slice(1); if (MODES[m] && m !== current) show(m); });
+  addEventListener('hashchange', function () {
+    var s = fromHash();
+    if (!byId(s.v) || (s.m && !MODES[s.m])) return;
+    if (byId(s.v) !== version) setVersion(s.v, s.m);
+    else if (s.m && s.m !== current) show(s.m);
+  });
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });     // Safari: il pizzico non ingrandisce la pagina
-  window.__site = { frames: frames, ready: ready, show: show, current: function () { return current; }, insets: insets };
-  if (MODES[location.hash.slice(1)]) show(location.hash.slice(1));
+  window.__site = { frames: frames, ready: ready, show: show, current: function () { return current; }, insets: insets,
+                    version: function () { return version.id; }, setVersion: setVersion };
+  var start = fromHash();
+  if (byId(start.v)) version = byId(start.v);
+  paintVersion();
+  if (MODES[start.m]) show(start.m);
 </script>
 </body>
 </html>

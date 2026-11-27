@@ -130,14 +130,14 @@
   body.touch #room::before { left: 15px; }
   body.touch #room::after { left: 23px; }
   body.touch #keys {
-    top: calc(68px + var(--st)); bottom: auto; white-space: normal; text-align: center;
+    top: calc(112px + var(--st)); bottom: auto; white-space: normal; text-align: center;
     width: max-content; max-width: min(440px, calc(100% - 32px));
   }
   #safe, #safeEnv { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; }
   #safe { padding: var(--st) var(--sr) var(--sb) var(--sl); }
   #safeEnv { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
   #debug {
-    position: fixed; left: 50%; top: calc(130px + var(--st)); transform: translateX(-50%); z-index: 5; margin: 0; padding: 6px 9px;
+    position: fixed; left: 50%; top: calc(176px + var(--st)); transform: translateX(-50%); z-index: 5; margin: 0; padding: 6px 9px;
     border-radius: 8px; background: rgba(0, 0, 0, .62); color: #fff; font: 11px/1.35 ui-monospace, Menlo, monospace;
     white-space: pre; pointer-events: none;
   }

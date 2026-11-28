@@ -312,6 +312,13 @@ scene.add(plan);
 // ------------------------------------------------------------------ materiali
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.86, metalness: 0, ...o });
 const MAT = {
+  pouf_ruggine: std(0x803d28, { roughness: 1 }),
+  marmo_terracotta: std(0x803d28, { roughness: 0.4 }),
+  travertino_opaco: std(0xd8cab6, { roughness: 0.68 }),
+  gambe_sedie: std(0xe2d5c2, { roughness: 0.6 }),
+  cucina_bassa: std(0x98877f, { roughness: 0.48 }),
+  cucina_alta: std(0xb8a9a1, { roughness: 0.48 }),
+  legno_foto: std(0xb8a9a1, { roughness: 0.6 }),
   marmo_rosso: std(0x3c0c0a, { roughness: 0.25 }),
   lavanderia_beige: std(0xf3e7d4, { roughness: 0.85 }),
   travertino_cucina: std(0xdec9ad, { roughness: 0.4 }),
@@ -465,7 +472,7 @@ function finish(kind, rotDeg) {
   let m;
   if (kind === 'wood') m = std(0xffffff, { map: pattern(512, 1.44, drawWood, rot), roughness: 0.62 });
   else if (kind === 'tile') m = std(0xffffff, { map: pattern(256, 0.6, drawTile, rot), roughness: 0.4 });
-  else if (kind === 'pietra') m = std(0xffffff, { map: pattern(1024, 1.6, drawStone, rot), roughness: 0.55 });
+  else if (kind === 'pietra') m = std((M.palette || {}).pietra || 0xffffff, { map: pattern(1024, 1.6, drawStone, rot), roughness: 0.55 });
   else if (kind === 'deck') m = std(0xffffff, { map: pattern(256, 0.635, drawDeck), roughness: 0.9 });
   else m = std(0xbfc4c9, { transparent: true, opacity: 0.45, depthWrite: false });
   finishCache.set(key, m);
@@ -841,9 +848,10 @@ const ARREDI = (() => {
     const noce = grain(512, 0.5, { seed: 3, base: 0.97, bands: 0.16, spacing: 0.006, width: 1.6, lines: 0.22, wave: 0.004, pores: 2600 });
     const rovere = grain(512, 0.5, { seed: 5, base: 0.98, bands: 0.07, spacing: 0.005, width: 1.2, lines: 0.11, wave: 0.006, pores: 2000 });
     const teak = grain(512, 0.5, { seed: 9, base: 0.97, bands: 0.12, spacing: 0.004, width: 1.4, lines: 0.15, wave: 0.003, pores: 2200 });
-    for (const [name, t] of [['cucina', noce], ['kitchen', noce], ['wood', noce], ['isola', rovere], ['portoncino', rovere], ['pannello_legno', rovere], ['outdoor', teak]]) apply(MAT[name], t);
+    for (const [name, t] of [['cucina', noce], ['kitchen', noce], ['wood', noce], ['isola', rovere], ['portoncino', rovere], ['pannello_legno', rovere], ['outdoor', teak],
+                              ['legno_foto', rovere], ['gambe_sedie', rovere]]) apply(MAT[name], t);   // le ultime due: v1.4.2
     const cloth = weave(512, 0.256, { seed: 13, base: 0.94, thread: 4, depth: 0.02, slub: 0.03, grit: 0.03, mottle: 0.05 });
-    for (const name of ['fabric', 'divano', 'poltrona', 'sedie', 'sgabelli', 'cuscini', 'piumone', 'testata', 'bed', 'pillow']) apply(MAT[name], cloth);
+    for (const name of ['fabric', 'divano', 'poltrona', 'sedie', 'sgabelli', 'cuscini', 'piumone', 'testata', 'bed', 'pillow', 'pouf_ruggine']) apply(MAT[name], cloth);
     // doghe dello scorrevole del corridoio: listelli venati su fondo nero (il colore lo dà la tavolozza, senza compensare)
     if (MAT.doghe) {
       Object.assign(MAT.doghe, { map: slats(512, 0.45, 10), roughness: 0.6 });
@@ -877,6 +885,21 @@ const ARREDI = (() => {
       MAT.travertino_cucina.needsUpdate = true;
     }
     // marmo verde scuro della doccia del bagno 1, con la fitta rete di vene chiare della foto (28/11/2026)
+    // v1.4.2 (28/11/2026): piano, schienale e isola della cucina "effetto marmo opaco (tipo travertino)": il travertino
+    // classico della v1.4, opaco
+    if (MAT.travertino_opaco) {
+      Object.assign(MAT.travertino_opaco, { map: travertine(512, 1.0, { seed: 61, base: [216, 203, 186], bands: 0.03, spacing: 12, lines: 0.02, wave: 0.03, cloud: 0.09, grain: 0.09, pores: 1100, specks: 1400, patch: { rgb: [178, 156, 130], amount: 0.55, at: 0.08, sharp: 5 } }).map, roughness: 0.68 });
+      MAT.travertino_opaco.color.set(0xffffff);
+      if (env) Object.assign(MAT.travertino_opaco, { envMap: env, envMapIntensity: 0.06 });
+      MAT.travertino_opaco.needsUpdate = true;
+    }
+    // v1.4.2: la nicchia del caffè color ruggine/terracotta, con la stessa rete di vene chiare del marmo rosso
+    if (MAT.marmo_terracotta) {
+      Object.assign(MAT.marmo_terracotta, { map: marble(512, 0.9, { seed: 71, base: [118, 54, 35], vein: [212, 180, 156], cloud: 0.45, strength: 0.95, turb: 3.5, turb2: 6, fine: 0.5, soft: 0.0, crackle: [4, 11, 0.04] }).map, roughness: 0.4 });
+      MAT.marmo_terracotta.color.set(0xffffff);
+      if (env) Object.assign(MAT.marmo_terracotta, { envMap: env, envMapIntensity: 0.12 });
+      MAT.marmo_terracotta.needsUpdate = true;
+    }
     if (MAT.marmo_verde) {
       Object.assign(MAT.marmo_verde, { map: marble(512, 0.8, { seed: 45, base: [36, 48, 43], vein: [206, 216, 210], cloud: 0.3, strength: 1.25, turb: 8, turb2: 22, fine: 0.95, soft: 0.02 }).map, roughness: 0.22 });
       MAT.marmo_verde.color.set(0xffffff);
@@ -2311,7 +2334,7 @@ function paintSwatches() {
   for (const r of rooms.values()) if (r.swatch) r.swatch.style.background = state.tint ? '#' + (TINT[r.id] ?? 0xd8d8d8).toString(16).padStart(6, '0') : swatch[r.kind];
 }
 const h = M.heights;
-$('note').textContent = `Pianta ricavata dal disegno${M.meta.version ? ' ' + M.meta.version : ''}. Superfici e misure sono quelle scritte sul disegno. Le altezze non sono nel disegno e sono ipotizzate: soffitto ${it(h.ceiling)} m, porte ${it(h.door)} m, infissi fino a ${it(h.head)} m, davanzali ${it(h.sill)} m, parapetti ${it(h.parapet)} m.`;
+$('note').textContent = `Pianta ricavata dal disegno${M.meta.version ? ' ' + (M.meta.base || M.meta.version) : ''}. Superfici e misure sono quelle scritte sul disegno. Le altezze non sono nel disegno e sono ipotizzate: soffitto ${it(h.ceiling)} m, porte ${it(h.door)} m, infissi fino a ${it(h.head)} m, davanzali ${it(h.sill)} m, parapetti ${it(h.parapet)} m.`;
 
 const cut = $('cut');
 cut.max = H; cut.value = H;

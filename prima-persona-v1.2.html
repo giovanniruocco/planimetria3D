@@ -141,45 +141,31 @@
     border-radius: 8px; background: rgba(0, 0, 0, .62); color: #fff; font: 11px/1.35 ui-monospace, Menlo, monospace;
     white-space: pre; pointer-events: none;
   }
-  /* sito, telefoni e tablet: il pulsante delle porte (fa quello che fa il tasto P) */
-  #doorBtn {
-    position: fixed; z-index: 6; top: calc(112px + var(--st)); right: calc(12px + var(--sr)); display: none;
-    align-items: center; gap: 8px; height: 44px; margin: 0; padding: 0 16px 0 12px; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, .2); background: rgba(20, 24, 29, .74); color: #f3f5f7;
-    font: 640 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; white-space: nowrap; cursor: pointer;
-    touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
+  .card kbd.ico { padding: 3px 5px; }
+  .card kbd.ico svg { display: block; width: 16px; height: 16px; }
+  /* sito, telefoni e tablet: in alto a destra, sulla stessa riga, le icone di porte, tende e finestre (fanno quello
+     che fanno i tasti P, T e F); colorate quando porte, tende o finestre sono chiuse */
+  #ctl {
+    position: fixed; z-index: 6; top: calc(112px + var(--st)); right: calc(12px + var(--sr)); display: flex; gap: 8px;
+    pointer-events: none;
+  }
+  #ctl button {
+    position: relative; display: none; align-items: center; justify-content: center; width: 44px; height: 44px;
+    margin: 0; padding: 0; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(20, 24, 29, .74);
+    color: #f3f5f7; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
   }
   body.touch.playing #doorBtn { display: flex; }
-  #doorBtn svg { width: 22px; height: 22px; flex: none; }
-  #doorBtn[aria-pressed="true"] { background: #e58a5f; border-color: #e58a5f; color: #1b2026; }
-  #doorBtn:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
-  /* sito, telefoni e tablet: il pulsante delle tende (fa quello che fa il tasto T) */
-  #curtainBtn {
-    position: fixed; z-index: 6; top: calc(166px + var(--st)); right: calc(12px + var(--sr)); display: none;
-    align-items: center; gap: 8px; height: 44px; margin: 0; padding: 0 16px 0 12px; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, .2); background: rgba(20, 24, 29, .74); color: #f3f5f7;
-    font: 640 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; white-space: nowrap; cursor: pointer;
-    touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
-  }
   body.touch.playing.tende #curtainBtn { display: flex; }
-  #curtainBtn svg { width: 22px; height: 22px; flex: none; }
-  #curtainBtn[aria-pressed="true"] { background: #e58a5f; border-color: #e58a5f; color: #1b2026; }
-  #curtainBtn:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
-  /* sito, telefoni e tablet: il pulsante delle finestre (fa quello che fa il tasto F) */
-  #frameBtn {
-    position: fixed; z-index: 6; top: calc(220px + var(--st)); right: calc(12px + var(--sr)); display: none;
-    align-items: center; gap: 8px; height: 44px; margin: 0; padding: 0 16px 0 12px; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, .2); background: rgba(20, 24, 29, .74); color: #f3f5f7;
-    font: 640 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; white-space: nowrap; cursor: pointer;
-    touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
-  }
   body.touch.playing.infissi #frameBtn { display: flex; }
-  #frameBtn svg { width: 22px; height: 22px; flex: none; }
-  #frameBtn[aria-pressed="true"] { background: #e58a5f; border-color: #e58a5f; color: #1b2026; }
-  #frameBtn:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
+  #ctl svg { width: 22px; height: 22px; flex: none; }
+  #ctl button[aria-pressed="true"] { background: #e58a5f; border-color: #e58a5f; color: #1b2026; }
+  #ctl button[aria-pressed="true"] .i-open, #ctl button[aria-pressed="false"] .i-shut { display: none; }
+  #ctl button span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  #ctl button:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -188,9 +174,7 @@
 <div class="chip" id="room"><b id="roomName">&nbsp;</b><span id="roomInfo">&nbsp;</span></div>
 <div class="chip" id="keys"></div>
 <div id="pad"></div>
-<button type="button" id="doorBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-17h12v17"/><path d="M6 3.5l7-1.5v20l-7-1.5z"/><circle cx="11.2" cy="12.2" r=".9" fill="currentColor" stroke="none"/></svg><span>Chiudi le porte</span></button>
-<button type="button" id="curtainBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 3.5h19"/><path d="M5 3.5c0 6-.6 11.5-1.5 17h6c-.9-5.5-1.5-11-1.5-17"/><path d="M19 3.5c0 6 .6 11.5 1.5 17h-6c.9-5.5 1.5-11 1.5-17"/></svg><span>Apri le tende</span></button>
-<button type="button" id="frameBtn" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/><path d="M4 12h16"/></svg><span>Apri le finestre</span></button>
+<div id="ctl"><button type="button" id="doorBtn" aria-pressed="false"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-17h12v17"/><path d="M6 3.5l7-1.5v20l-7-1.5z"/><circle cx="11.2" cy="12.2" r=".9" fill="currentColor" stroke="none"/></svg><svg class="i-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17"/><rect x="6" y="3.5" width="12" height="17" rx=".6"/><circle cx="15.2" cy="12.4" r=".95" fill="currentColor" stroke="none"/></svg><span>Chiudi le porte</span></button><button type="button" id="curtainBtn" aria-pressed="true"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 3.5h19"/><path d="M5 3.5c0 6-.6 11.5-1.5 17h6c-.9-5.5-1.5-11-1.5-17"/><path d="M19 3.5c0 6 .6 11.5 1.5 17h-6c.9-5.5 1.5-11 1.5-17"/></svg><svg class="i-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 3.5h19"/><path d="M4 3.5v17h7.6v-17"/><path d="M12.4 3.5v17H20v-17"/><path d="M6.6 6.5v11M9.1 6.5v11M14.9 6.5v11M17.4 6.5v11" stroke-width="1.1"/></svg><span>Apri le tende</span></button><button type="button" id="frameBtn" aria-pressed="true"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 3.8L1.8 5.6v12.8L5 20.2"/><path d="M19 3.8l3.2 1.8v12.8L19 20.2"/></svg><svg class="i-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/><path d="M4 12h16"/></svg><span>Apri le finestre</span></button></div>
 <div id="stick" class="idle"><div id="knob"></div></div>
 <div id="safe"></div><div id="safeEnv"></div>
 <pre id="debug" hidden></pre>
@@ -214,9 +198,7 @@
       <dt><kbd>Pollice sinistro</kbd></dt><dd>camminare con la levetta: più la spingi, più vai veloce; in fondo corri</dd>
       <dt><kbd>Pollice destro</kbd></dt><dd>trascinare per guardarsi intorno</dd>
       <dt><kbd>Nome della stanza</kbd></dt><dd>in alto a sinistra: pausa, e si torna qui</dd>
-      <dt><kbd>Porte</kbd></dt><dd>il pulsante in alto a destra: chiude e riapre tutte le porte</dd>
-      <dt><kbd>Tende</kbd></dt><dd>il pulsante sotto quello delle porte: apre e chiude le tende</dd>
-      <dt><kbd>Finestre</kbd></dt><dd>il pulsante sotto quello delle tende: apre e chiude portefinestre e finestre</dd>
+      <dt><kbd class="ico"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-17h12v17"/><path d="M6 3.5l7-1.5v20l-7-1.5z"/><circle cx="11.2" cy="12.2" r=".9" fill="currentColor" stroke="none"/></svg></kbd> <kbd class="ico"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 3.5h19"/><path d="M5 3.5c0 6-.6 11.5-1.5 17h6c-.9-5.5-1.5-11-1.5-17"/><path d="M19 3.5c0 6 .6 11.5 1.5 17h-6c.9-5.5 1.5-11 1.5-17"/></svg></kbd> <kbd class="ico"><svg class="i-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/><path d="M4 12h16"/></svg></kbd></dt><dd>porte, tende e finestre: le icone in alto a destra; un tocco apre o chiude, arancione vuol dire chiuso</dd>
     </dl>
     <p class="note" id="note">Si parte dal pianerottolo, davanti al portoncino aperto. Le portefinestre sono aperte: si può uscire sul terrazzo.</p>
   </div>
@@ -3074,7 +3056,8 @@ pad.addEventListener('lostpointercapture', lift);
 pad.addEventListener('contextmenu', (e) => e.preventDefault());
 $('room').addEventListener('click', () => { if (TOUCH && playing) pause(); });
 document.addEventListener('gesturestart', (e) => e.preventDefault());     // Safari: il pizzico non ingrandisce la pagina
-// il pulsante delle porte, in alto a destra sotto i comandi della pagina d'ingresso: fa quello che fa il tasto P
+// le icone in alto a destra, sotto i comandi della pagina d'ingresso, sulla stessa riga: porte (tasto P), tende (tasto T),
+// finestre (tasto F); la scritta nascosta dice cosa farà il tocco
 const doorBtn = $('doorBtn');
 function paintDoorBtn() {
   doorBtn.setAttribute('aria-pressed', String(doorsShut));
@@ -3083,7 +3066,7 @@ function paintDoorBtn() {
 addEventListener('porte', paintDoorBtn);
 paintDoorBtn();
 doorBtn.addEventListener('click', () => { if (playing) toggleDoors(); });
-// il pulsante delle tende, sotto quello delle porte: fa quello che fa il tasto T (le tende partono chiuse)
+// le tende partono chiuse
 const curtainBtn = $('curtainBtn');
 function paintCurtainBtn() {
   curtainBtn.setAttribute('aria-pressed', String(curtainsShut));
@@ -3093,7 +3076,7 @@ addEventListener('tende', paintCurtainBtn);
 paintCurtainBtn();
 document.body.classList.toggle('tende', curtains.length > 0);
 curtainBtn.addEventListener('click', () => { if (playing) toggleCurtains(); });
-// il pulsante delle finestre, sotto quello delle tende: fa quello che fa il tasto F (portefinestre e finestre partono chiuse)
+// portefinestre e finestre partono chiuse
 const frameBtn = $('frameBtn');
 function paintFrameBtn() {
   frameBtn.setAttribute('aria-pressed', String(framesShut));
@@ -3104,8 +3087,8 @@ paintFrameBtn();
 document.body.classList.toggle('infissi', frames.length > 0);
 frameBtn.addEventListener('click', () => { if (playing) toggleFrames(); });
 if (TOUCH && (curtains.length || frames.length)) $('note').textContent = 'Si parte dal pianerottolo, davanti al portoncino aperto. ' +
-  (frames.length ? 'Tende e finestre sono chiuse: si aprono con i pulsanti in alto a destra, e con tutte e due aperte si esce sul terrazzo.'
-    : 'Le tende sono chiuse: il pulsante delle tende, in alto a destra, le apre, e dalle portefinestre aperte si esce sul terrazzo.');
+  (frames.length ? 'Tende e finestre sono chiuse: si aprono con le icone in alto a destra, e con tutte e due aperte si esce sul terrazzo.'
+    : 'Le tende sono chiuse: l\'icona delle tende, in alto a destra, le apre, e dalle portefinestre aperte si esce sul terrazzo.');
 
 // ------------------------------------------------------------------ disegno
 function resize() {

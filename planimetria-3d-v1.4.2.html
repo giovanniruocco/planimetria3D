@@ -181,19 +181,27 @@
   body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   /* telefono in orizzontale: il suggerimento va a destra, dove non copre il pannello */
   @media (max-height: 520px) and (min-width: 721px) { .hint { left: auto; right: calc(16px + var(--sr)); transform: none; } }
-  /* sito, telefoni e tablet: il pulsante delle porte (fa quello che fa il tasto P) */
-  #doorBtn {
-    position: fixed; z-index: 6; top: calc(112px + var(--st)); right: calc(12px + var(--sr)); display: none;
-    align-items: center; gap: 8px; height: 44px; margin: 0; padding: 0 16px 0 12px; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, .2); background: rgba(20, 24, 29, .74); color: #f3f5f7;
-    font: 640 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; white-space: nowrap; cursor: pointer;
-    touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
+  /* sito, telefoni e tablet: in alto a destra, sulla stessa riga, le icone di porte, tende e finestre (fanno quello
+     che fanno i tasti P, T e F); colorate quando porte, tende o finestre sono chiuse */
+  #ctl {
+    position: fixed; z-index: 6; top: calc(112px + var(--st)); right: calc(12px + var(--sr)); display: flex; gap: 8px;
+    pointer-events: none;
+  }
+  #ctl button {
+    position: relative; display: none; align-items: center; justify-content: center; width: 44px; height: 44px;
+    margin: 0; padding: 0; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(20, 24, 29, .74);
+    color: #f3f5f7; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
   }
   body.touch #doorBtn { display: flex; }
-  #doorBtn svg { width: 22px; height: 22px; flex: none; }
-  #doorBtn[aria-pressed="true"] { background: #e58a5f; border-color: #e58a5f; color: #1b2026; }
-  #doorBtn:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
+  #ctl svg { width: 22px; height: 22px; flex: none; }
+  #ctl button[aria-pressed="true"] { background: #e58a5f; border-color: #e58a5f; color: #1b2026; }
+  #ctl button[aria-pressed="true"] .i-open, #ctl button[aria-pressed="false"] .i-shut { display: none; }
+  #ctl button span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  #ctl button:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -252,7 +260,7 @@
   </div>
 </aside>
 
-<button type="button" id="doorBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-17h12v17"/><path d="M6 3.5l7-1.5v20l-7-1.5z"/><circle cx="11.2" cy="12.2" r=".9" fill="currentColor" stroke="none"/></svg><span>Chiudi le porte</span></button>
+<div id="ctl"><button type="button" id="doorBtn" aria-pressed="false"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-17h12v17"/><path d="M6 3.5l7-1.5v20l-7-1.5z"/><circle cx="11.2" cy="12.2" r=".9" fill="currentColor" stroke="none"/></svg><svg class="i-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5h17"/><rect x="6" y="3.5" width="12" height="17" rx=".6"/><circle cx="15.2" cy="12.4" r=".95" fill="currentColor" stroke="none"/></svg><span>Chiudi le porte</span></button></div>
 <div class="hint" id="hint">Trascina per ruotare · rotella per lo zoom · tasto destro per spostare · P apre e chiude le porte</div>
 <div class="fail" id="fail">Il modello 3D non si è avviato. Servono un browser con WebGL e una connessione a Internet per caricare Three.js.</div>
 

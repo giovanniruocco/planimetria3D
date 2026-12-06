@@ -40,11 +40,11 @@
     padding: calc(20px + var(--st)) calc(20px + var(--sr)) calc(20px + var(--sb)) calc(20px + var(--sl));
   }
   body.in-mode #choose { display: none; }
-  .inner { margin: auto; width: min(760px, 100%); display: grid; gap: 22px; justify-items: center; text-align: center; }
+  .inner { margin: auto; width: min(980px, 100%); display: grid; gap: 22px; justify-items: center; text-align: center; }
   .intro h1 { margin: 0; font-size: clamp(26px, 5.4vw, 36px); line-height: 1.1; font-weight: 720; letter-spacing: -.02em; }
   .intro p { margin: 6px 0 0; color: var(--muted); }
-  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
-  @media (max-width: 600px) { .modes { grid-template-columns: 1fr; } }
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; }
+  @media (max-width: 820px) { .modes { grid-template-columns: 1fr; } }
   .mode {
     display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; padding: 18px 18px 18px 16px; text-align: left;
     border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); cursor: pointer;
@@ -54,8 +54,13 @@
   .mode:active { transform: scale(.985); }
   .mode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .mode svg { width: 52px; height: 52px; color: var(--accent); }
-  .mode b { display: block; font-size: 18px; font-weight: 680; letter-spacing: -.01em; }
-  .mode .txt > span { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+  .mode b { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 18px; font-weight: 680; letter-spacing: -.01em; }
+  .mode .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .02em;
+    background: rgba(181, 83, 43, .14); color: var(--accent);
+  }
+  @media (prefers-color-scheme: dark) { .mode .badge { background: rgba(229, 138, 95, .18); } }
+  .mode .txt > span { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.4; }
   .foot { margin: 0; color: var(--muted); font-size: 13px; }
   /* versione del progetto: nella scelta e, nelle modalità, sotto il pulsante in alto a destra */
   .ver {
@@ -97,22 +102,35 @@
   #stage iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
   #stage iframe.off { visibility: hidden; pointer-events: none; }
 
-  /* in alto a destra, nelle modalità: il pulsante per passare all'altra modalità e, sotto, la versione del progetto */
+  /* in alto a destra, nelle modalità: selettore delle tre modalità e, sotto, la versione del progetto */
   #bar {
     position: fixed; z-index: 10; top: calc(12px + var(--st)); right: calc(12px + var(--sr)); display: none;
     flex-direction: column; align-items: flex-end; gap: 8px;
   }
   body.in-mode #bar { display: flex; }
-  #switch {
-    display: flex; align-items: center;
-    gap: 8px; height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2);
-    background: rgba(20, 24, 29, .74); color: #f3f5f7; font-size: 14px; font-weight: 640; white-space: nowrap; cursor: pointer;
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 18px rgba(0, 0, 0, .24);
+  #modeNav {
+    display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .2); background: rgba(20, 24, 29, .78);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   }
-  #switch:hover { background: rgba(20, 24, 29, .88); }
-  #switch:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
-  #switch svg { width: 22px; height: 22px; flex: none; }
-  #switch[data-to="planimetria-3d"] .i-walk, #switch[data-to="prima-persona"] .i-plan { display: none; }
+  #modeNav button {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 999px;
+    background: transparent; color: #f3f5f7; font-size: 13.5px; font-weight: 640; white-space: nowrap; cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  #modeNav button:hover { color: #f6b08f; }
+  #modeNav button.on { background: #e58a5f; color: #1b2026; cursor: default; }
+  #modeNav button:focus-visible { outline: 2px solid #e58a5f; outline-offset: 2px; }
+  #modeNav svg { width: 17px; height: 17px; flex: none; }
+  #modeNav .short { display: none; }
+  @media (max-width: 960px), (max-height: 500px) {
+    #modeNav { padding: 2px; gap: 0; }
+    #modeNav button { height: 32px; padding: 0 9px; font-size: 12.5px; gap: 4px; }
+    #modeNav svg { width: 15px; height: 15px; }
+    #modeNav .full { display: none; }
+    #modeNav .short { display: inline; }
+  }
 
   #loading {
     position: fixed; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; padding: 10px 18px;
@@ -144,13 +162,21 @@
         <svg class="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.8 12s3.7-6.8 10.2-6.8S22.2 12 22.2 12s-3.7 6.8-10.2 6.8S1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
         <span class="txt"><b>Prima persona</b><span class="desk">Cammina dentro la casa con mouse e tastiera, come in un videogioco.</span><span class="touch">Cammina con la levetta e guardati intorno trascinando il dito.</span></span>
       </button>
+      <button class="mode" type="button" data-mode="tour-360">
+        <svg class="i-360" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+        <span class="txt"><b>Tour 360°<span class="badge">4K · v1.4</span></b><span>Visita fotorealistica a 360° in 4K stile Matterport: spostati stanza per stanza con la planimetria interattiva.</span></span>
+      </button>
     </div>
-    <p class="foot">Dall'una all'altra si passa in ogni momento con il pulsante in alto a destra; lì sotto si cambia anche la versione.</p>
+    <p class="foot">Tra le tre modalità si passa in ogni momento dalla barra in alto a destra; lì sotto si cambia anche la versione.</p>
   </div>
 </main>
 <div id="stage"></div>
 <div id="bar">
-  <button id="switch" type="button"><svg class="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8.5 4.6v8.8L12 21l-8.5-4.6V7.6z"/><path d="M3.5 7.6L12 12.2l8.5-4.6M12 12.2V21"/></svg><svg class="i-walk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.8 12s3.7-6.8 10.2-6.8S22.2 12 22.2 12s-3.7 6.8-10.2 6.8S1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></svg><span></span></button>
+  <div id="modeNav" role="group" aria-label="Modalità di visualizzazione">
+    <button type="button" data-to="planimetria-3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8.5 4.6v8.8L12 21l-8.5-4.6V7.6z"/><path d="M3.5 7.6L12 12.2l8.5-4.6M12 12.2V21"/></svg><span class="full">Planimetria 3D</span><span class="short">3D</span></button>
+    <button type="button" data-to="prima-persona" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.8 12s3.7-6.8 10.2-6.8S22.2 12 22.2 12s-3.7 6.8-10.2 6.8S1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></svg><span class="full">Prima persona</span><span class="short">1ª p.</span></button>
+    <button type="button" data-to="tour-360" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg><span class="full">Tour 360°</span><span class="short">360°</span></button>
+  </div>
   <div class="ver" role="radiogroup" aria-label="Versione del progetto"><button type="button" role="radio" data-v="v1.2" aria-checked="false"><span class="vv">v</span>1.2</button><button type="button" role="radio" data-v="v1.4" aria-checked="true" class="on"><span class="vv">v</span>1.4</button><button type="button" role="radio" data-v="v1.4.2" aria-checked="false"><span class="vv">v</span>1.4.2</button><button type="button" role="radio" data-v="v1.4.3" aria-checked="false"><span class="vv">v</span>1.4.3</button></div>
 </div>
 <div id="loading" role="status">Caricamento…</div>
@@ -164,6 +190,7 @@
   var MODES = {
     'planimetria-3d': { label: 'Planimetria 3D' },
     'prima-persona': { label: 'Prima persona' },
+    'tour-360': { label: 'Tour 360° 4K', onlyVersion: 'v1.4' },
   };
   var VERSIONS = [{"id": "v1.4", "suffix": ""}, {"id": "v1.4.2", "suffix": "-v1.4.2"}, {"id": "v1.4.3", "suffix": "-v1.4.3"}, {"id": "v1.2", "suffix": "-v1.2"}];      // versioni del progetto: la prima è quella di base, con i nomi dei file di sempre
   var version = VERSIONS[0];
@@ -171,7 +198,7 @@
   var touch = params.has('touch') || matchMedia('(pointer: coarse)').matches;
   document.documentElement.classList.toggle('touch', touch);
   var pass = ['touch', 'debug'].filter(function (k) { return params.has(k); }).join('&');
-  var stage = document.getElementById('stage'), sw = document.getElementById('switch'), probe = document.getElementById('probe');
+  var stage = document.getElementById('stage'), modeBtns = document.querySelectorAll('#modeNav button'), probe = document.getElementById('probe');
   var frames = {}, ready = {}, current = null;
 
   function byId(id) { return VERSIONS.filter(function (v) { return v.id === id; })[0]; }
@@ -206,8 +233,11 @@
   function frameFor(mode) {
     if (!frames[mode]) {
       var f = document.createElement('iframe');
-      f.src = mode + version.suffix + '.html' + (pass ? '?' + pass : '');
+      var suf = MODES[mode].onlyVersion ? '' : version.suffix;
+      f.src = mode + suf + '.html' + (pass ? '?' + pass : '');
       f.title = MODES[mode].label + ' ' + version.id;
+      f.allow = 'fullscreen';
+      f.allowFullscreen = true;
       f.className = 'off';
       stage.appendChild(f);
       frames[mode] = f;
@@ -218,6 +248,10 @@
   }
   function show(mode) {
     if (!MODES[mode]) return;
+    if (MODES[mode].onlyVersion && version.id !== MODES[mode].onlyVersion) {
+      setVersion(MODES[mode].onlyVersion, mode);
+      return;
+    }
     current = mode;
     document.body.classList.add('in-mode');
     frameFor(mode);
@@ -226,10 +260,11 @@
       if (ready[m]) sync(m);
     });
     document.body.classList.toggle('waiting', !ready[mode]);
-    var other = mode === 'prima-persona' ? 'planimetria-3d' : 'prima-persona';
-    sw.dataset.to = other;
-    sw.querySelector('span').textContent = MODES[other].label;
-    sw.setAttribute('aria-label', 'Passa a: ' + MODES[other].label);
+    modeBtns.forEach(function (b) {
+      var on = b.dataset.to === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     document.title = MODES[mode].label + ' · ' + version.id + ' · Appartamento Interno 2';
     setHash(hashOf(mode));
     if (ready[mode]) focusFrame(mode);
@@ -242,7 +277,7 @@
     });
   }
   // cambia versione: via le pagine di quella di prima (tenerne aperte quattro sarebbe troppo per un telefono) e, se si
-  // stava guardando la casa, la stessa modalità nella versione nuova
+  // stava guardando la casa, la stessa modalità nella versione nuova (se era il Tour 360° di v1.4, passa a Prima persona)
   function setVersion(id, mode) {
     var v = byId(id);
     if (!v) return;
@@ -252,6 +287,9 @@
       paintVersion();
     }
     mode = mode || current;
+    if (mode && MODES[mode] && MODES[mode].onlyVersion && MODES[mode].onlyVersion !== version.id) {
+      mode = 'prima-persona';
+    }
     if (mode) show(mode); else setHash(hashOf(null));
   }
   addEventListener('message', function (e) {
@@ -263,7 +301,7 @@
     sync(mode);
     if (mode === current) { document.body.classList.remove('waiting'); focusFrame(mode); }
   });
-  sw.addEventListener('click', function () { show(sw.dataset.to); });
+  modeBtns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.to); }); });
   document.querySelectorAll('.mode').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.mode); }); });
   document.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { setVersion(b.dataset.v); }); });
   function resync() { Object.keys(frames).forEach(function (m) { post(m, Object.assign({ type: 'insets' }, insets())); }); }

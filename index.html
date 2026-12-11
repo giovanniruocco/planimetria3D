@@ -87,7 +87,7 @@
      larga quanto il pulsante della modalità e in orizzontale non copre la scheda della prima persona */
   @media (max-width: 960px), (max-height: 500px) {
     #bar .ver { padding: 2px; gap: 0; }
-    #bar .ver button { min-width: 32px; padding: 0 6px; }
+    #bar .ver button { min-width: 28px; padding: 0 5px; font-size: 12px; }
     #bar .ver .vv { display: none; }
   }
   html.touch .desk, html:not(.touch) .touch { display: none !important; }
@@ -152,7 +152,7 @@
       <h1>Appartamento Interno 2</h1>
       <p>Scala A · Piano secondo</p>
     </header>
-    <div class="ver" role="radiogroup" aria-label="Versione del progetto"><span class="ver-l">Versione</span><button type="button" role="radio" data-v="v1.2" aria-checked="false">1.2</button><button type="button" role="radio" data-v="v1.4" aria-checked="true" class="on">1.4</button><button type="button" role="radio" data-v="v1.4.2" aria-checked="false">1.4.2</button><button type="button" role="radio" data-v="v1.4.3" aria-checked="false">1.4.3</button></div>
+    <div class="ver" role="radiogroup" aria-label="Versione del progetto"><span class="ver-l">Versione</span><button type="button" role="radio" data-v="v1.2" aria-checked="false">1.2</button><button type="button" role="radio" data-v="v1.4" aria-checked="true" class="on">1.4</button><button type="button" role="radio" data-v="v1.4.2" aria-checked="false">1.4.2</button><button type="button" role="radio" data-v="v1.4.3" aria-checked="false">1.4.3</button><button type="button" role="radio" data-v="v1.5" aria-checked="false">1.5</button></div>
     <div class="modes">
       <button class="mode" type="button" data-mode="planimetria-3d">
         <svg class="i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8.5 4.6v8.8L12 21l-8.5-4.6V7.6z"/><path d="M3.5 7.6L12 12.2l8.5-4.6M12 12.2V21"/></svg>
@@ -177,7 +177,7 @@
     <button type="button" data-to="prima-persona" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1.8 12s3.7-6.8 10.2-6.8S22.2 12 22.2 12s-3.7 6.8-10.2 6.8S1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3.2"/></svg><span class="full">Prima persona</span><span class="short">1ª p.</span></button>
     <button type="button" data-to="tour-360" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg><span class="full">Tour 360°</span><span class="short">360°</span></button>
   </div>
-  <div class="ver" role="radiogroup" aria-label="Versione del progetto"><button type="button" role="radio" data-v="v1.2" aria-checked="false"><span class="vv">v</span>1.2</button><button type="button" role="radio" data-v="v1.4" aria-checked="true" class="on"><span class="vv">v</span>1.4</button><button type="button" role="radio" data-v="v1.4.2" aria-checked="false"><span class="vv">v</span>1.4.2</button><button type="button" role="radio" data-v="v1.4.3" aria-checked="false"><span class="vv">v</span>1.4.3</button></div>
+  <div class="ver" role="radiogroup" aria-label="Versione del progetto"><button type="button" role="radio" data-v="v1.2" aria-checked="false"><span class="vv">v</span>1.2</button><button type="button" role="radio" data-v="v1.4" aria-checked="true" class="on"><span class="vv">v</span>1.4</button><button type="button" role="radio" data-v="v1.4.2" aria-checked="false"><span class="vv">v</span>1.4.2</button><button type="button" role="radio" data-v="v1.4.3" aria-checked="false"><span class="vv">v</span>1.4.3</button><button type="button" role="radio" data-v="v1.5" aria-checked="false"><span class="vv">v</span>1.5</button></div>
 </div>
 <div id="loading" role="status">Caricamento…</div>
 <div id="probe" aria-hidden="true"></div>
@@ -192,7 +192,7 @@
     'prima-persona': { label: 'Prima persona' },
     'tour-360': { label: 'Tour 360° 4K', onlyVersion: 'v1.4' },
   };
-  var VERSIONS = [{"id": "v1.4", "suffix": ""}, {"id": "v1.4.2", "suffix": "-v1.4.2"}, {"id": "v1.4.3", "suffix": "-v1.4.3"}, {"id": "v1.2", "suffix": "-v1.2"}];      // versioni del progetto: la prima è quella di base, con i nomi dei file di sempre
+  var VERSIONS = [{"id": "v1.4", "suffix": ""}, {"id": "v1.4.2", "suffix": "-v1.4.2"}, {"id": "v1.4.3", "suffix": "-v1.4.3"}, {"id": "v1.5", "suffix": "-v1.5"}, {"id": "v1.2", "suffix": "-v1.2"}];      // versioni del progetto: la prima è quella di base, con i nomi dei file di sempre
   var version = VERSIONS[0];
   var params = new URLSearchParams(location.search);
   var touch = params.has('touch') || matchMedia('(pointer: coarse)').matches;

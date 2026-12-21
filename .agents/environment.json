@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; command -v python3 >/dev/null && command -v node >/dev/null && (python3 -c 'import playwright' 2>/dev/null || python3 -m pip install --quiet --no-input playwright) && (command -v google-chrome >/dev/null || command -v chromium >/dev/null || command -v chromium-browser >/dev/null || python3 -m playwright install chromium)",
+  "terminals": [
+    {
+      "name": "Dev Server",
+      "command": "python3 -m http.server 8000"
+    }
+  ]
+}
